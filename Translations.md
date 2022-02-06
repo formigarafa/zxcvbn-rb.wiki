@@ -5,9 +5,30 @@ First and foremost everyone agrees that a reduced number of dependencies is desi
 
 After that, most of the messages are fixed (constants) which allow for easy translation by any tool and the output format is very predictable including the time_estimates which do a simple interpolation. Even an ad-hoc solution is not hard to implement using hashes using the original messages as keys.
 
+#### 1. I18n
 This is an example using i18n: https://github.com/18F/identity-idp/blob/a13d7652c74f74f1c1fe3d35bd0e364d4df2f0f4/app/javascript/packs/pw-strength.js#L47-L74
-Gettext implementations are even more straightforward using their `_(string)` method.
 
+#### 2. Gettext
+Gettext implementations are even more straightforward using their `_(string)` method. Although, for dynamically translated strings, the source messages should be manually listed somewhere in a sync path, wrapped in a gettext method (ideally [`N_()`](https://github.com/ruby-gettext/gettext#n_-and-nn_-makes-dynamic-translation-messages-readable-for-the-gettext-parser)) for it to be picked up during sync, for eg:
+```ruby
+def some_method
+  # ...
+  result = Zxcvbn.test(input_str)
+  translated_warning = _(result.feedback['warning'])
+  translated_suggestions = result.feedback['suggestions'].map{|suggestion| _(suggestion)}
+  # ...
+end
+
+# list of hardcoded source texts from the gem for gettext syncing
+# (method is not used directly)
+def __zxcvbn_translations
+  N_("Straight rows of keys are easy to guess")
+  N_("Short keyboard patterns are easy to guess")
+  # ...
+end
+```
+
+#### Frequency lists
 The last aspect that is worth mentioning is the scoring itself. This and most of the other zxcvbn implementations (including the original dropbox's one) use a frequency list of words in English. (https://github.com/formigarafa/zxcvbn-rb/blob/master/lib/zxcvbn/frequency_lists.rb)
 You may be able to augment that list with words in other languages but it may be tricky to get a good list in the first place. Also, an increase in the size of such dictionary may (it will, that would be the point) affect the performance and the resulting score of the algorithm. Although this step is optional, I think it is important to keep that in mind.
 
