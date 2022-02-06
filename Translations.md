@@ -1,15 +1,15 @@
 # How to deal with translations
-I have seen some discussions around translating the responses this and others ports of dropbox-zxcvbn and I would like to raise some concerns and suggest some solutions.
+I have seen some discussions around translating the responses in this and other ports of dropbox-zxcvbn and I would like to raise some concerns and suggest some solutions.
 
-First and foremost everyone agrees that reduced number of dependencies is desirable. Besides picking one translation tool instead of any other (say i18n or gettext) is also far from best approach.
+First and foremost everyone agrees that a reduced number of dependencies is desirable. Besides picking one translation tool instead of any other (say i18n or gettext) is also far from the best approach.
 
 After that, most of the messages are fixed (constants) which allow for easy translation by any tool and the output format is very predictable including the time_estimates which do a simple interpolation. Even an ad-hoc solution is not hard to implement using hashes using the original messages as keys.
 
 This is an example using i18n: https://github.com/18F/identity-idp/blob/a13d7652c74f74f1c1fe3d35bd0e364d4df2f0f4/app/javascript/packs/pw-strength.js#L47-L74
-Gettext implementations are even more straight forward using their `_(string)` method.
+Gettext implementations are even more straightforward using their `_(string)` method.
 
-The last aspect that is worth to mention is about the scoring itself. This and most of the other zxcvbn implementations (including original dropbox's one) use a frequency list of words in English. (https://github.com/formigarafa/zxcvbn-rb/blob/master/lib/zxcvbn/frequency_lists.rb)
-You may be able to augment that list with words in other languages but may be trickier to get a good list in first place, increase the size of such dictionary may (it will, that would be the point) affect the performance and the resulting score of the algorithm. Although this step is optional, I think it is important to keep that in mind.
+The last aspect that is worth mentioning is the scoring itself. This and most of the other zxcvbn implementations (including the original dropbox's one) use a frequency list of words in English. (https://github.com/formigarafa/zxcvbn-rb/blob/master/lib/zxcvbn/frequency_lists.rb)
+You may be able to augment that list with words in other languages but it may be tricky to get a good list in the first place. Also, an increase in the size of such dictionary may (it will, that would be the point) affect the performance and the resulting score of the algorithm. Although this step is optional, I think it is important to keep that in mind.
 
 
 ## Translatable strings
